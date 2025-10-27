@@ -1,0 +1,12 @@
+{:deps {org.clojure/clojure {:mvn/version "1.11.1"}
+        org.clojure/tools.cli {:mvn/version "1.0.219"}}
+ :paths ["src" "resources"]
+ :aliases {:test {:extra-paths ["test"]
+                  :extra-deps {org.clojure/test.check {:mvn/version "1.1.1"}}}
+           :run {:main-opts ["-m" "radar.core"]}
+           :coverage {:extra-paths ["test"]
+                      :extra-deps {cloverage/cloverage {:mvn/version "1.2.4"}}
+                      :main-opts ["-m" "cloverage.coverage" 
+                                  "-p" "src"
+                                  "-s" "test"]}}}
+
